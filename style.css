@@ -1,0 +1,48 @@
+/* Daydream Dash — full-screen shell around p5 canvas */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #0a0a0c;
+  color: #e8e6e3;
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+#app {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+}
+
+/* Centered canvas from p5 defaultCanvas */
+canvas {
+  display: block;
+  margin: 0 auto;
+  border-radius: 12px;
+  box-shadow:
+    0 24px 80px rgba(0, 0, 0, 0.55),
+    0 0 0 1px rgba(255, 255, 255, 0.06);
+  max-width: 100vw;
+  max-height: 100vh;
+}
+
+/* Accessibility: respect reduced motion (game still runs; user can use keyboard) */
+@media (prefers-reduced-motion: reduce) {
+  canvas {
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  }
+}
